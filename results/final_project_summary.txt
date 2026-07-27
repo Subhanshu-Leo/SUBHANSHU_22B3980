@@ -1,0 +1,115 @@
+SUMMER OF QUANT
+Regime-Aware Portfolio Allocation
+============================================================
+
+RESEARCH QUESTION
+------------------------------------------------------------
+
+Can latent market regimes inferred from Indian financial data be used to dynamically allocate capital across equity, gold, and fixed income while improving portfolio risk characteristics relative to static allocation strategies?
+
+
+METHODOLOGY
+------------------------------------------------------------
+
+The project constructs an India-focused multi-asset portfolio using equity, gold, and fixed income.
+
+India VIX is included as an observable indicator of market stress.
+
+The regime feature set contains:
+
+- Daily equity return
+- 5-day momentum
+- 21-day momentum
+- 63-day momentum
+- 21-day realized volatility
+- 63-day realized volatility
+- India VIX
+
+A three-state Gaussian Hidden Markov Model is used to infer latent Bull, Bear, and Crisis market regimes.
+
+Regime inference is evaluated through walk-forward validation. The feature scaler and HMM are fitted using only information available before each out-of-sample prediction period.
+
+Portfolio weights are selected through convex optimization using regime-dependent objectives.
+
+The backtest incorporates transaction costs and compares the regime-aware strategy against static 60/40, equal weight, and regime-agnostic optimization.
+
+
+MAIN RESULTS
+------------------------------------------------------------
+
+Regime-aware annual return: 8.68%
+Regime-aware annual volatility: 6.41%
+Regime-aware Sharpe ratio: 1.3299
+Regime-aware Sortino ratio: 1.7524
+Regime-aware maximum drawdown: -9.90%
+Regime-aware Calmar ratio: 0.8762
+
+Static 60/40 annual return: 9.55%
+Static 60/40 annual volatility: 9.82%
+Static 60/40 Sharpe ratio: 0.9789
+Static 60/40 maximum drawdown: -24.67%
+
+Equal-weight annual return: 10.34%
+Equal-weight annual volatility: 6.78%
+Equal-weight Sharpe ratio: 1.4868
+Equal-weight maximum drawdown: -15.92%
+
+Regime-agnostic annual return: 8.31%
+Regime-agnostic annual volatility: 5.89%
+Regime-agnostic Sharpe ratio: 1.3836
+Regime-agnostic maximum drawdown: -13.90%
+
+The regime-aware portfolio does not universally dominate simpler benchmarks on raw return or Sharpe ratio.
+
+Its strongest empirical advantage is downside-risk control relative to static 60/40.
+
+
+STATISTICAL EVIDENCE
+------------------------------------------------------------
+
+Performance uncertainty is evaluated using a moving-block bootstrap designed to preserve short-range temporal dependence in portfolio returns.
+
+The Phase 7A experiment uses 5,000 bootstrap replications, 21-observation blocks, and 95% confidence intervals.
+
+Relative to static 60/40, the regime-aware strategy exhibits a statistically clear reduction in annual volatility.
+
+Observed improvements in Sharpe ratio and maximum drawdown relative to static 60/40 are economically meaningful but not statistically conclusive at the 95% confidence level.
+
+Relative to equal weight, the dynamic strategy experiences a smaller realized maximum drawdown but lower return and Sharpe ratio.
+
+Relative to the regime-agnostic optimizer, the incremental benefit of regime conditioning is statistically inconclusive.
+
+
+ROBUSTNESS
+------------------------------------------------------------
+
+The robustness analysis evaluates:
+
+- Multiple rebalance frequencies
+- Multiple transaction-cost assumptions
+- Regime-aware versus regime-agnostic optimization
+- Periodic versus regime-change-triggered rebalancing
+- COVID-19 stress performance
+- 2022 stress performance
+
+Increasing regime responsiveness does not monotonically improve portfolio performance.
+
+Immediate regime-change rebalancing can reduce drawdowns, but it also substantially increases turnover and can reduce risk-adjusted performance.
+
+The experiments therefore reveal a tradeoff between adaptivity, downside protection, turnover, transaction costs, and risk-adjusted performance.
+
+
+CONCLUSION
+------------------------------------------------------------
+
+The empirical evidence does not support the claim that regime-aware allocation universally outperforms simpler portfolio strategies.
+
+Instead, regime information appears most useful as a dynamic risk-management mechanism.
+
+The HMM identifies economically interpretable market states, and regime-dependent optimization shifts the portfolio toward defensive assets during stressed states.
+
+Relative to static 60/40, this behavior produces substantially lower realized volatility and maximum drawdown.
+
+However, equal weighting remains a strong benchmark, and regime conditioning does not statistically dominate the regime-agnostic optimizer.
+
+The project therefore demonstrates both the potential and limitations of regime-aware portfolio allocation: market-state information can materially alter portfolio risk, but additional model complexity does not automatically produce superior investment performance.

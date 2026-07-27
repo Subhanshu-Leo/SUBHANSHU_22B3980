@@ -1,0 +1,7 @@
+Section,Interpretation
+PrimaryFinding,Regime-aware allocation primarily improves portfolio risk characteristics rather than raw return.
+StaticBenchmark,DynamicNet substantially reduces volatility and drawdown relative to static 60/40.
+EqualWeightBenchmark,Equal weight remains highly competitive and achieves higher unconditional Sharpe in the observed sample.
+RegimeAblation,The incremental benefit of regime conditioning over a regime-agnostic optimizer is statistically inconclusive.
+StressBehavior,Dynamic allocation exhibits its strongest practical advantages during stressed market periods.
+FinalConclusion,Regime-aware allocation is best interpreted as a dynamic risk-management framework rather than a universally superior return-generating strategy.

@@ -6,6 +6,8 @@ from src.portfolio import build_portfolio_backtest
 from src.diagnostics import run_diagnostics
 from src.robustness import run_robustness_analysis
 from src.statistical import run_statistical_analysis
+from src.interpretation import build_final_interpretation
+from src.reporting import build_final_report
 
 
 def main():
@@ -209,7 +211,48 @@ def main():
         "\nNext phase: "
         "Final interpretation, reporting, and project packaging"
     )
+        # ========================================================
+    # Phase 7B
+    # ========================================================
 
+    print("\n" + "=" * 60)
+    print("PHASE 7B: FINAL RESEARCH INTERPRETATION")
+    print("=" * 60)
+
+    interpretation = build_final_interpretation()
+
+    # ========================================================
+    # Phase 7C
+    # ========================================================
+
+    print("\n" + "=" * 60)
+    print("PHASE 7C: FINAL REPORTING AND PROJECT PACKAGING")
+    print("=" * 60)
+
+    final_report = build_final_report()
+
+    # ========================================================
+    # Project Complete
+    # ========================================================
+
+    print("\n" + "=" * 60)
+    print("SUMMER OF QUANT PROJECT COMPLETE")
+    print("=" * 60)
+
+    print(
+        "\nFull pipeline:"
+        "\nData"
+        " -> Features"
+        " -> HMM"
+        " -> Walk-Forward"
+        " -> Optimization"
+        " -> Backtest"
+        " -> Diagnostics"
+        " -> Robustness"
+        " -> Statistical Evaluation"
+        " -> Interpretation"
+        " -> Reporting"
+    )
 
 if __name__ == "__main__":
     main()
