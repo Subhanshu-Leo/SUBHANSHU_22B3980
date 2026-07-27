@@ -1,0 +1,6 @@
+OldRegime,NewRegime,TransitionCount,MeanObservationDelay,MedianObservationDelay,MaxObservationDelay,MeanCalendarDelayDays
+Bear,Bull,33,5.03030303030303,4.0,18,7.363636363636363
+Bear,Crisis,24,9.333333333333334,8.0,20,14.0
+Bull,Bear,37,7.1891891891891895,6.0,20,10.64864864864865
+Crisis,Bear,19,10.052631578947368,12.0,19,14.894736842105264
+Crisis,Bull,5,9.0,4.0,19,13.4
